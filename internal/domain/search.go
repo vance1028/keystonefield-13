@@ -37,10 +37,10 @@ func (r SearchRequest) Normalize() SearchRequest {
 
 func SearchSamples(items []Sample, request SearchRequest) []Sample {
 	request = request.Normalize()
-	filtered := items[:0]
-	for index := range items {
-		if request.Filter.Matches(items[index]) {
-			filtered = append(filtered, items[index])
+	filtered := make([]Sample, 0, len(items))
+	for _, item := range items {
+		if request.Filter.Matches(item) {
+			filtered = append(filtered, item)
 		}
 	}
 	sort.SliceStable(filtered, func(i, j int) bool {
@@ -65,6 +65,5 @@ func SearchSamples(items []Sample, request SearchRequest) []Sample {
 	if end > len(filtered) {
 		end = len(filtered)
 	}
-	result := filtered[start:end]
-	return result
+	return append([]Sample(nil), filtered[start:end]...)
 }
