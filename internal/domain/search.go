@@ -37,7 +37,7 @@ func (r SearchRequest) Normalize() SearchRequest {
 
 func SearchSamples(items []Sample, request SearchRequest) []Sample {
 	request = request.Normalize()
-	filtered := items[:0]
+	filtered := make([]Sample, 0, len(items))
 	for index := range items {
 		if request.Filter.Matches(items[index]) {
 			filtered = append(filtered, items[index])
